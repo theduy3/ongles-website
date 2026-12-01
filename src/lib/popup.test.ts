@@ -1,5 +1,39 @@
 import { describe, it, expect } from "bun:test";
 import { pickActive, PopupSchema, type Popup } from "./popup";
+import { toDraft, toPopup } from "./popup-draft";
+
+const checkout = {
+  href: "https://app.squareup.com/gift/ML752D8V6FWJA/order",
+  label: { fr: "Acheter une carte-cadeau", en: "Buy a gift card" },
+};
+
+const embed = { id: "rivieres-gift-card", type: "embed", html: "<p>20%</p>" };
+
+describe("embed checkout action", () => {
+  it("keeps the action when an admin edits the popup", () => {
+    const saved = PopupSchema.parse({ ...embed, cta: checkout });
+    const draft = toDraft(saved);
+    draft.html = "<p>20% off gift cards</p>";
+    expect(PopupSchema.parse(toPopup(draft))).toMatchObject({ html: draft.html, cta: checkout });
+  });
+
+  it("keeps an existing embed without a checkout action editable", () => {
+    const saved = PopupSchema.parse(embed);
+    expect(PopupSchema.parse(toPopup(toDraft(saved)))).toEqual(saved);
+  });
+
+  it.each(["javascript:alert(1)", "http://example.com", "//example.com", "/book-online"])(
+    "rejects %s as a checkout URL",
+    (href) => {
+      expect(PopupSchema.safeParse({ ...embed, cta: { ...checkout, href } }).success).toBe(false);
+    },
+  );
+
+  it.each(["fr", "en"])("needs a nonempty %s button label", (locale) => {
+    const label = { ...checkout.label, [locale]: " " };
+    expect(PopupSchema.safeParse({ ...embed, cta: { ...checkout, label } }).success).toBe(false);
+  });
+});
 
 // Minimal embed popup fixture — only the fields pickActive cares about
 // (startsAt/endsAt/priority) need real values; PopupSchema fills the rest.
