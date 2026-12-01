@@ -14,11 +14,11 @@ export type Draft = {
   endsAt: string;
   frequency: Popup["frequency"];
   type: Popup["type"];
+  ctaLabel: Record<Locale, string>;
+  ctaHref: string;
   // rich fields
   title: Record<Locale, string>;
   body: Record<Locale, string>;
-  ctaLabel: Record<Locale, string>;
-  ctaHref: string;
   imageUrl: string;
   imageAlt: string;
   // embed field
@@ -69,14 +69,14 @@ export function toDraft(p: Popup): Draft {
     endsAt: p.endsAt ?? "",
     frequency: p.frequency,
     type: p.type,
+    ctaLabel: fill(p.cta?.label),
+    ctaHref: p.cta?.href ?? "",
   };
   if (p.type === "rich") {
     return {
       ...base,
       title: fill(p.title),
       body: fill(p.body),
-      ctaLabel: fill(p.cta?.label),
-      ctaHref: p.cta?.href ?? "",
       imageUrl: p.image?.url ?? "",
       imageAlt: p.image?.alt ?? "",
     };
@@ -106,8 +106,11 @@ export function toPopup(d: Draft): Popup {
     frequency: d.frequency,
   };
 
+  const href = d.ctaHref.trim();
+  const cta = href ? { label: buildLocalized(d.ctaLabel), href } : null;
+
   if (d.type === "embed") {
-    return { ...base, type: "embed", html: d.html };
+    return { ...base, type: "embed", html: d.html, ...(cta ? { cta } : {}) };
   }
 
   return {
@@ -118,8 +121,6 @@ export function toPopup(d: Draft): Popup {
       : null,
     title: buildLocalized(d.title),
     body: buildLocalized(d.body),
-    cta: d.ctaHref.trim()
-      ? { label: buildLocalized(d.ctaLabel), href: d.ctaHref.trim() }
-      : null,
+    cta,
   };
 }
