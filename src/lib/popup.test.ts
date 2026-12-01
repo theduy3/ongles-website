@@ -24,12 +24,12 @@ describe("embed checkout action", () => {
 
   it.each(["javascript:alert(1)", "http://example.com", "//example.com", "/book-online"])(
     "rejects %s as a checkout URL",
-    (href) => {
+    (href: string) => {
       expect(PopupSchema.safeParse({ ...embed, cta: { ...checkout, href } }).success).toBe(false);
     },
   );
 
-  it.each(["fr", "en"])("needs a nonempty %s button label", (locale) => {
+  it.each(["fr", "en"])("needs a nonempty %s button label", (locale: string) => {
     const label = { ...checkout.label, [locale]: " " };
     expect(PopupSchema.safeParse({ ...embed, cta: { ...checkout, label } }).success).toBe(false);
   });
