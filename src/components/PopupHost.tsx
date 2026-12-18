@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import type { Popup } from "@/lib/popup";
+import { pickText, type Popup } from "@/lib/popup";
 import type { Locale } from "@/lib/i18n";
+import { Button } from "./Button";
 import { PopupRich } from "./PopupRich";
 import { PopupEmbed } from "./PopupEmbed";
 
@@ -154,11 +155,21 @@ export function PopupHost({ locale }: { locale: Locale }) {
             ) : (
               <div className="overflow-hidden rounded-2xl bg-cream">
                 <PopupEmbed html={popup.html} />
+                {popup.cta && (
+                  <div className="flex justify-center px-2 pt-2">
+                    <Button
+                      href={popup.cta.href}
+                      className="max-w-full whitespace-normal! px-4! text-center [overflow-wrap:anywhere] sm:px-9!"
+                    >
+                      {pickText(popup.cta.label, locale)}
+                    </Button>
+                  </div>
+                )}
                 <button
                   onClick={close}
                   className="block w-full py-3 text-xs uppercase tracking-widest text-mocha underline"
                 >
-                  Close
+                  {popup.cta && locale === "fr" ? "Fermer" : "Close"}
                 </button>
               </div>
             )}

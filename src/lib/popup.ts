@@ -36,6 +36,13 @@ const RichPopup = Base.extend({
 const EmbedPopup = Base.extend({
   type: z.literal("embed"),
   html: z.string().min(1),
+  cta: z.object({
+    href: z.url({ protocol: /^https$/, normalize: true }),
+    label: z.object({
+      fr: z.string().trim().min(1),
+      en: z.string().trim().min(1),
+    }),
+  }).optional(),
 });
 
 export const PopupSchema = z.discriminatedUnion("type", [

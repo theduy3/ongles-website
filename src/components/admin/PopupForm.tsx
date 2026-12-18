@@ -184,21 +184,6 @@ export function PopupForm({
             required
             onChange={(loc, v) => setLocalized("body", loc, v)}
           />
-          <LocalizedGroup
-            label="Button label (optional — set a link below to enable)"
-            values={draft.ctaLabel}
-            onChange={(loc, v) => setLocalized("ctaLabel", loc, v)}
-          />
-          <label className="flex flex-col gap-1 text-xs">
-            <span className="text-tan">Button link (href)</span>
-            <input
-              className={inputClass}
-              value={draft.ctaHref}
-              placeholder="/appointments"
-              onChange={(e) => set("ctaHref", e.target.value)}
-            />
-          </label>
-
           <fieldset className="rounded-xl border border-fog bg-beige/60 p-3">
             <legend className="px-1 text-xs font-semibold uppercase tracking-wide text-mocha">
               Image (optional)
@@ -240,6 +225,25 @@ export function PopupForm({
           />
         </label>
       )}
+
+      <LocalizedGroup
+        label="Button label (optional)"
+        values={draft.ctaLabel}
+        required={draft.type === "embed" && Boolean(draft.ctaHref.trim())}
+        onChange={(loc, v) => setLocalized("ctaLabel", loc, v)}
+      />
+      <label className="flex flex-col gap-1 text-xs">
+        <span className="text-tan">
+          {draft.type === "embed" ? "Button link below embed (HTTPS)" : "Button link (href)"}
+        </span>
+        <input
+          className={inputClass}
+          type={draft.type === "embed" ? "url" : "text"}
+          value={draft.ctaHref}
+          placeholder={draft.type === "embed" ? "https://example.com" : "/appointments"}
+          onChange={(e) => set("ctaHref", e.target.value)}
+        />
+      </label>
 
       <div className="flex gap-2">
         <button

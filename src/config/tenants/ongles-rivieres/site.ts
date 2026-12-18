@@ -15,9 +15,7 @@ export const site = {
   booking: "/book-online",
   booker: {
     brand: "https://www.onglesrivieres.com/reservation/",
-    // No Square gift-certificate link yet — deferred-OK per D-08. Using booking URL as
-    // safe fallback until a dedicated gift-cert URL is available.
-    giftCertificate: "https://www.onglesrivieres.com/reservation/",
+    giftCertificate: "https://app.squareup.com/gift/ML752D8V6FWJA/order",
   },
   // No Google Business Profile yet — deferred per D-07. Keep as empty array so the
   // schema.org sameAs field is omitted cleanly (no empty-string or placeholder CID).
