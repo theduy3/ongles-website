@@ -15,9 +15,7 @@ export const site = {
   booking: "/book-online",
   booker: {
     brand: "https://www.onglesspaquebec.com/reservation/",
-    // No dedicated gift-certificate link yet — deferred-OK per D-08. Using the
-    // booking URL as safe fallback until a dedicated gift-cert URL is available.
-    giftCertificate: "https://www.onglesspaquebec.com/reservation/",
+    giftCertificate: "https://maps.app.goo.gl/YuatC6Pk7qo7Lzbo7",
   },
   // No Google Business Profile yet — deferred per D-07. Facebook page is live
   // (facebook.com/Onglesetspaqc) and is a valid non-Maps sameAs entry.
