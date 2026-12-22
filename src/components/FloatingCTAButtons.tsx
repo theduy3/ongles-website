@@ -75,9 +75,11 @@ export function FloatingCTAButtons({
       >
         <a
           href={bookHref}
+          data-seasonal-action="book"
           onClick={makeBookClickHandler(salonLocation)}
           className="inline-flex items-center gap-2 rounded-pill bg-espresso px-6 py-3 text-xs font-semibold uppercase tracking-wide text-cream shadow-card transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-mocha focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
         >
+          <span aria-hidden="true" className="seasonal-action-accent" />
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -96,10 +98,13 @@ export function FloatingCTAButtons({
         </a>
         <a
           href={phoneHref}
+          data-seasonal-action="call"
+          data-seasonal-compact="round"
           aria-label={callLabel}
           onClick={makeCallClickHandler(phoneHref)}
           className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gold text-white shadow-card transition-[opacity,transform] duration-300 hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
         >
+          <span aria-hidden="true" className="seasonal-action-accent" />
           <svg
             viewBox="0 0 24 24"
             fill="currentColor"
@@ -117,6 +122,8 @@ export function FloatingCTAButtons({
       >
         <a
           href={phoneHref}
+          data-seasonal-action="call"
+          data-seasonal-compact="dock-call"
           onClick={makeCallClickHandler(phoneHref)}
           className="flex min-h-[74px] flex-col items-center justify-center gap-1 px-2 py-2 text-xs font-semibold text-mocha transition-colors hover:text-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-espresso"
         >
@@ -134,11 +141,14 @@ export function FloatingCTAButtons({
               strokeLinejoin="round"
             />
           </svg>
+          <span aria-hidden="true" className="seasonal-action-accent" />
           <span>{mobileCallLabel}</span>
         </a>
 
         <a
           href={bookHref}
+          data-seasonal-action="book"
+          data-seasonal-compact="round"
           onClick={makeBookClickHandler(salonLocation)}
           className="-mt-4 flex h-[60px] w-[60px] flex-col items-center justify-center gap-0.5 self-start justify-self-center rounded-full bg-gold text-[10px] font-semibold leading-none text-espresso shadow-card transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-espresso focus-visible:ring-offset-2 focus-visible:ring-offset-beige"
         >
@@ -157,6 +167,7 @@ export function FloatingCTAButtons({
               strokeLinejoin="round"
             />
           </svg>
+          <span aria-hidden="true" className="seasonal-action-accent" />
           <span>{mobileBookLabel}</span>
         </a>
 

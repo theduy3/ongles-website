@@ -113,7 +113,7 @@ export default async function ServicesPage({ params }: LangParams) {
               {dict.servicesPage.ctaLead}
             </p>
             <div className="mt-4 flex justify-center">
-              <Button href={`/${lang}${site.booking}`}>{dict.cta.book}</Button>
+              <Button href={`/${lang}${site.booking}`} seasonalAction="book">{dict.cta.book}</Button>
             </div>
           </div>
         </Reveal>

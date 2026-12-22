@@ -119,6 +119,7 @@ export default async function Home({ params }: LangParams) {
               <div className="mt-7 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap">
                 <Button
                   href={`/${lang}${site.booking}`}
+                  seasonalAction="book"
                   className="w-full sm:w-auto"
                 >
                   {dict.cta.book}
@@ -126,6 +127,7 @@ export default async function Home({ params }: LangParams) {
                 </Button>
                 <Button
                   href={site.contact.phoneHref}
+                  seasonalAction="call"
                   variant="ghost"
                   className="w-full sm:w-auto"
                 >
@@ -337,12 +339,13 @@ export default async function Home({ params }: LangParams) {
               {dict.home.bookingIntro}
             </p>
             <div className="mt-10 grid grid-cols-1 justify-center gap-3 sm:flex sm:flex-row">
-              <Button href={`/${lang}${site.booking}`} className="w-full sm:w-auto">
+              <Button href={`/${lang}${site.booking}`} seasonalAction="book" className="w-full sm:w-auto">
                 {dict.cta.book}
                 <ArrowIcon />
               </Button>
               <Button
                 href={site.contact.phoneHref}
+                seasonalAction="call"
                 variant="ghost"
                 className="w-full sm:w-auto"
               >

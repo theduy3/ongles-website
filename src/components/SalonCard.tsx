@@ -146,7 +146,7 @@ export function SalonCard(props: SalonCardProps) {
 
         {bookHref && (
           <div className="mt-6">
-            <Button href={bookHref} className="w-full">
+            <Button href={bookHref} seasonalAction="book" className="w-full">
               {bookLabel}
             </Button>
           </div>

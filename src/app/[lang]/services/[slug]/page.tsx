@@ -245,7 +245,7 @@ export default async function ServiceDetailPage({ params }: Params) {
         <Reveal>
           <p className="text-lg text-mocha">{dict.reviews.ctaPrompt}</p>
           <div className="mt-6 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Button href={bookHref}>{dict.cta.book}</Button>
+            <Button href={bookHref} seasonalAction="book">{dict.cta.book}</Button>
             <a
               href={site.contact.phoneHref}
               className="font-semibold text-espresso transition-colors hover:text-mocha"

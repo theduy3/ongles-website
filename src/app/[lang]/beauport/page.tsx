@@ -71,10 +71,10 @@ export default async function BeauportPage({ params }: LangParams) {
 
       {/* CTA row */}
       <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 px-6 pb-16 sm:flex-row sm:justify-center md:pb-24">
-        <Button href={bookHref} variant="solid">
+        <Button href={bookHref} variant="solid" seasonalAction="book">
           {dict.cta.book}
         </Button>
-        <Button href={site.contact.phoneHref} variant="ghost">
+        <Button href={site.contact.phoneHref} variant="ghost" seasonalAction="call">
           {dict.cta.callNow}
         </Button>
         <Button href={`/${lang}/locations`} variant="ghost">
