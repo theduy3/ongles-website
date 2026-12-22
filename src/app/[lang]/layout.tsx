@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Cormorant_Garamond, Jost } from "next/font/google";
 import Script from "next/script";
 import "../globals.css";
+import "./seasonal.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
@@ -15,6 +16,7 @@ import { CustomCodeHost } from "@/components/CustomCodeHost";
 import { ConsentBanner } from "@/components/ConsentBanner";
 import { WebVitalsReporter } from "@/components/WebVitalsReporter";
 import { getStoreConfig } from "@/lib/store-config";
+import { getSeasonalTheme } from "@/lib/seasonal-theme";
 import { getPageSeo } from "./page-seo";
 import { shouldInjectGA4, buildConsentInitScript } from "@/lib/ga4-scripts";
 
@@ -91,6 +93,7 @@ export default async function RootLayout({
     <html
       lang={lang}
       dir={dirFor(lang)}
+      data-season={getSeasonalTheme(new Date())}
       className={`${cormorant.variable} ${jost.variable} antialiased`}
     >
       <body className="flex min-h-screen flex-col">

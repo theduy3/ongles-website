@@ -43,7 +43,7 @@ export default async function ContactPage({ params }: LangParams) {
       {/* Click-to-call band — surfaces the phone above the fold (walk-in business). */}
       <div className="mx-auto max-w-5xl px-6 pt-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <Button href={site.contact.phoneHref} className="w-full sm:w-auto">
+          <Button href={site.contact.phoneHref} seasonalAction="call" className="w-full sm:w-auto">
             {dict.cta.callNow}
           </Button>
           <a

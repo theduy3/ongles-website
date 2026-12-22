@@ -1,0 +1,361 @@
+html[data-season] {
+  :where([data-seasonal-action]) {
+    position: relative;
+  }
+
+  :where(.seasonal-logo-accent, .seasonal-logo-detail, .seasonal-action-accent) {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    pointer-events: none;
+    white-space: nowrap;
+    font: 16px/1 Georgia, serif;
+    letter-spacing: normal;
+    color: var(--season-ink);
+  }
+
+  .seasonal-logo-accent {
+    inset-block-start: -6px;
+    inset-inline-start: calc(100% - 9px);
+    gap: 1px;
+
+    &::before {
+      content: var(--season-logo);
+    }
+
+    &::after {
+      content: var(--season-logo-extra, "");
+      color: var(--season-detail);
+      font-size: 8px;
+    }
+  }
+
+  .seasonal-logo-berries {
+    display: none;
+  }
+
+  .seasonal-logo-detail {
+    inset-block-end: -4px;
+    inset-inline-start: -5px;
+    gap: 2px;
+    color: var(--season-detail);
+    font-size: 11px;
+    transform: rotate(-15deg);
+
+    &::before {
+      content: "·";
+      color: var(--season-ink);
+      font-size: 8px;
+    }
+
+    &::after {
+      content: var(--season-logo-lower);
+    }
+  }
+
+  .seasonal-action-accent {
+    inset-block-start: var(--season-action-top, 0px);
+    left: var(--season-action-center, 50%);
+    justify-content: center;
+    gap: 4px;
+    font-size: var(--season-action-font, 19px);
+    transform: translate(-50%, -50%);
+    text-shadow: 0 1px #fff9;
+
+    &::before {
+      content: var(--season-action-mark);
+    }
+  }
+
+  [data-seasonal-action="book"] {
+    --season-action-mark: var(--season-book);
+    --season-snow-width: var(--season-book-width);
+    --season-snow-height: var(--season-book-height);
+  }
+
+  [data-seasonal-action="call"] {
+    --season-action-mark: var(--season-call);
+    --season-action-center: 58%;
+    --season-snow-width: var(--season-call-width);
+    --season-snow-height: var(--season-call-height);
+
+    > .seasonal-action-accent {
+      color: var(--season-detail);
+    }
+  }
+
+  [data-seasonal-compact] {
+    --season-action-font: 15px;
+    --season-book-width: 30px;
+    --season-book-height: 11px;
+    --season-call-width: 20px;
+    --season-call-height: 8px;
+  }
+
+  [data-seasonal-compact="dock-call"] {
+    --season-action-top: 8px;
+    --season-call-width: 22px;
+  }
+
+  :focus-visible > :is(.seasonal-logo-accent, .seasonal-logo-detail, .seasonal-action-accent) {
+    visibility: hidden;
+  }
+
+  @media (min-width: 64rem) {
+    .seasonal-logo-accent {
+      inset-block-start: -8px;
+      inset-inline-start: calc(100% - 3px);
+      font-size: 18px;
+
+      &::after { font-size: 10px; }
+    }
+
+    .seasonal-logo-detail {
+      inset-inline-start: -9px;
+      font-size: 13px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :is(.seasonal-logo-accent, .seasonal-logo-detail, .seasonal-action-accent) {
+      display: none;
+    }
+  }
+}
+
+html[data-season="frost"] {
+  --season-ink: #66859b;
+  --season-detail: #879fae;
+  --season-logo: "❄\fe0e";
+  --season-logo-extra: "✧";
+  --season-logo-lower: "❅";
+  --season-ice: #cedeeb;
+  --season-snow-rim: #94adbe;
+  --season-book-width: 42px;
+  --season-book-height: 12px;
+  --season-call-width: 30px;
+  --season-call-height: 8px;
+}
+
+html[data-season="valentine-hearts"] {
+  --season-ink: #9d4058;
+  --season-detail: #aa5a72;
+  --season-logo: "♥";
+  --season-logo-extra: "♥";
+  --season-logo-lower: "♡";
+  --season-book: "♥ ♥";
+  --season-call: "♡";
+}
+
+html[data-season="first-green"] {
+  --season-ink: #4f7657;
+  --season-detail: #688a61;
+  --season-logo: "☘\fe0e";
+  --season-logo-extra: "•";
+  --season-book: "☘\fe0e";
+}
+
+html[data-season="spring-rain"] {
+  --season-ink: #577c9e;
+  --season-detail: #648da6;
+  --season-logo: "♦";
+  --season-logo-extra: "♦";
+  --season-logo-lower: "◦";
+  --season-book: "♦ ♦";
+  --season-call: "◦ ◦ ◦";
+}
+
+html[data-season="lilac-bloom"] {
+  --season-ink: #82629a;
+  --season-detail: #987ba9;
+  --season-logo: "✿";
+  --season-logo-extra: "✿";
+  --season-logo-lower: "✾";
+  --season-book: "✿ ✿";
+  --season-call: "❀";
+}
+
+html[data-season="early-summer-light"] {
+  --season-ink: #a16d2e;
+  --season-detail: #ac7636;
+  --season-logo: "☀\fe0e";
+  --season-logo-extra: "✧";
+  --season-logo-lower: "✧";
+  --season-book: "☀\fe0e";
+  --season-call: "✦ ✧";
+}
+
+html[data-season="summer-waves"] {
+  --season-ink: #367e83;
+  --season-detail: #53898a;
+  --season-logo: "≈";
+  --season-logo-extra: "~";
+  --season-logo-lower: "~";
+  --season-book: "≈";
+  --season-call: "~ ·";
+}
+
+html[data-season="late-summer-petals"] {
+  --season-ink: #a17635;
+  --season-detail: #a78646;
+  --season-logo: "✽";
+  --season-logo-extra: "•";
+  --season-logo-lower: "·";
+  --season-book: "✽";
+  --season-call: "✦ ·";
+}
+
+html[data-season="turning-leaves"] {
+  --season-ink: #95613b;
+  --season-detail: #aa7b51;
+  --season-logo-extra: "•";
+}
+
+html[data-season="pumpkin"] {
+  --season-ink: #b56632;
+  --season-detail: #98552d;
+  --season-logo-lower: "✦";
+  --season-call: "✧ ✦";
+}
+
+html[data-season="first-flurries"] {
+  --season-ink: #7a849b;
+  --season-detail: #929db3;
+  --season-logo: "✳\fe0e";
+  --season-logo-extra: "•";
+  --season-logo-lower: "❅";
+  --season-ice: #e1e3ee;
+  --season-snow-rim: #adb0c8;
+  --season-book-width: 38px;
+  --season-book-height: 11px;
+  --season-call-width: 27px;
+  --season-call-height: 8px;
+}
+
+html[data-season="christmas-holly"] {
+  --season-ink: #476454;
+  --season-detail: #7796a5;
+  --season-logo-lower: "❄\fe0e";
+  --season-ice: #dce8ec;
+  --season-snow-rim: #adbec9;
+  --season-book-width: 43px;
+  --season-book-height: 13px;
+  --season-call-width: 31px;
+  --season-call-height: 9px;
+}
+
+html:is([data-season="first-green"], [data-season="turning-leaves"]) {
+  .seasonal-logo-detail::after,
+  [data-seasonal-action="call"] > .seasonal-action-accent::before {
+    content: "";
+    width: 13px;
+    height: 8px;
+    border-radius: 85% 12% 85% 12%;
+    background: currentColor;
+    transform: rotate(-32deg);
+  }
+}
+
+html[data-season="turning-leaves"] {
+  :is(.seasonal-logo-accent, [data-seasonal-action="book"] > .seasonal-action-accent)::before,
+  [data-seasonal-action="book"] > .seasonal-action-accent::after {
+    content: "";
+    width: 13px;
+    height: 8px;
+    border-radius: 85% 12% 85% 12%;
+    background: currentColor;
+    transform: rotate(-32deg);
+  }
+
+  [data-seasonal-action="book"] > .seasonal-action-accent::after {
+    color: var(--season-detail);
+  }
+}
+
+html[data-season="pumpkin"] {
+  :is(.seasonal-logo-accent, [data-seasonal-action="book"] > .seasonal-action-accent) {
+    &::before {
+      content: "";
+      width: 13px;
+      height: 9px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: -3px 0 #cc8553, 3px 0 #cc8553;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block-start: -3px;
+      left: calc(50% - 1px);
+      width: 2px;
+      height: 4px;
+      border-radius: 1px;
+      background: #5c6b4b;
+    }
+  }
+}
+
+html[data-season="christmas-holly"] .seasonal-logo-accent {
+  width: 27px;
+  height: 17px;
+
+  .seasonal-logo-berries {
+    position: absolute;
+    z-index: 1;
+    display: block;
+    inset: 0;
+    background:
+      radial-gradient(circle at 12px 11px, #9f424e 2px, transparent 2.7px),
+      radial-gradient(circle at 17px 12px, #ac4b58 2px, transparent 2.7px),
+      radial-gradient(circle at 14px 15px, #873746 2px, transparent 2.7px);
+  }
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 1px;
+    width: 17px;
+    height: 9px;
+    background: #476454;
+    clip-path: polygon(0 47%, 19% 29%, 20% 2%, 42% 23%, 56% 0, 67% 26%, 87% 16%, 100% 52%, 91% 85%, 69% 77%, 51% 100%, 35% 75%, 20% 86%, 18% 66%);
+    transform: rotate(26deg);
+  }
+
+  &::after {
+    left: 10px;
+    background: #68806a;
+    transform: rotate(-34deg);
+  }
+}
+
+html:is([data-season="frost"], [data-season="first-flurries"], [data-season="christmas-holly"]) {
+  .seasonal-action-accent {
+    width: var(--season-snow-width);
+    height: var(--season-snow-height);
+    border-radius: 56% 52% 42% 45% / 79% 73% 32% 28%;
+    background:
+      radial-gradient(ellipse at 77% 95%, var(--season-ice) 0 25%, transparent 29%),
+      linear-gradient(#fff 12%, #fbfdff 47%, var(--season-ice) 99%);
+    box-shadow: 0 -1px 1px var(--season-snow-rim), 0 1px 1px #1f2d3a38;
+  }
+
+  [data-seasonal-action="call"] > .seasonal-action-accent {
+    border-radius: 65% 51% 34% 50% / 90% 75% 33% 29%;
+    transform: translate(-50%, -50%) rotate(-8deg);
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: -4px;
+      right: -6px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 0 1px var(--season-ice), 4px 6px 0 -0.5px var(--season-snow-rim);
+    }
+  }
+}

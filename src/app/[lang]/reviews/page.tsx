@@ -109,7 +109,7 @@ export default async function ReviewsPage({ params }: LangParams) {
         )}
 
         <div className="mt-12 text-center">
-          <Button href={`/${lang}${site.booking}`}>
+          <Button href={`/${lang}${site.booking}`} seasonalAction="book">
             {dict.reviewsPage.cta}
           </Button>
         </div>

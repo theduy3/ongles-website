@@ -92,8 +92,10 @@ export function NearMeDetails({ lang, location, site, services, serviceNames }: 
         <div className="pt-2">
           <a
             href={bookHref}
+            data-seasonal-action="book"
             className="inline-flex items-center rounded-full bg-espresso px-6 py-3 text-sm text-white hover:opacity-90 transition-opacity"
           >
+            <span aria-hidden="true" className="seasonal-action-accent" />
             {lang === "fr" ? "Réserver en ligne" : "Book Online"}
           </a>
         </div>

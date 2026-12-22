@@ -58,9 +58,14 @@ export function Header({
           href={`/${locale}`}
           onClick={() => setOpen(false)}
           aria-label={site.name}
-          className="absolute left-1/2 -translate-x-1/2 lg:static lg:translate-x-0"
+          data-seasonal-logo
+          className="absolute left-1/2 -translate-x-1/2 lg:relative lg:left-auto lg:translate-x-0"
         >
           <Logo name={site.name} src={site.logo} />
+          <span aria-hidden="true" className="seasonal-logo-accent">
+            <span className="seasonal-logo-berries" />
+          </span>
+          <span aria-hidden="true" className="seasonal-logo-detail" />
         </Link>
 
         <nav className="hidden items-center gap-6 lg:flex xl:gap-8">
@@ -77,7 +82,7 @@ export function Header({
 
         <div className="hidden items-center gap-5 lg:flex">
           <LocaleSwitch locale={locale} tone="light" />
-          <Button href={href(site.booking)} variant="solid">
+          <Button href={href(site.booking)} variant="solid" seasonalAction="book">
             {dict.nav.bookOnline}
           </Button>
         </div>
@@ -126,6 +131,7 @@ export function Header({
               ))}
               <Button
                 href={href(site.booking)}
+                seasonalAction="book"
                 variant="solid"
                 className="mt-3 w-full"
               >

@@ -49,7 +49,7 @@ export default async function AboutPage({ params }: LangParams) {
         </div>
         <Reveal>
           <div className="mt-12 flex flex-col items-start gap-4 sm:flex-row">
-            <Button href={`/${lang}${site.booking}`}>{dict.cta.book}</Button>
+            <Button href={`/${lang}${site.booking}`} seasonalAction="book">{dict.cta.book}</Button>
             <Button href={`/${lang}/locations`} variant="outline">
               {dict.nav.locations}
             </Button>
